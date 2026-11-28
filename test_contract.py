@@ -34,9 +34,11 @@ def load_dartctl():
 
 dartcore = load_dartctl()
 
-HERE = Path("/tmp/opencode/re")
-GUI = HERE / "dartgui"
-CLI = HERE / "dartctl"
+# The GUI and the CLI live in the same file now, so the "call sites" are
+# checked against the one source.
+HERE = Path(os.path.dirname(os.path.abspath(__file__)))
+GUI = HERE / "dartctl.py"
+CLI = HERE / "dartctl.py"
 
 
 def getattr_chain(node):

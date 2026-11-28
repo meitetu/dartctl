@@ -180,27 +180,20 @@ when the mouse sleeps or the dongle is re-plugged.
 `dartgui` is a native **GTK4** control panel. It is built for Wayland (tested on
 Hyprland) and needs no XWayland.
 
-```
-┌─ Pulsefire Dart ────────── wireless ───── EN ▾ ────┐
-│ [reload]                                                │
-│  how it's doing │ lights │ DPI │ buttons                │
-│                                                         │
-│  about the mouse        battery                         │
-│  name  HyperX Pulse…    ████████████████░░░░  69%       │
-│  USB   03f0:088e                                        │
-│  fw    1.1.1.0          keep it                         │
-│  dev   /dev/hidraw5     [Save it in the mouse]          │
-└─────────────────────────────────────────────────────────┘
-```
+![Lighting tab](docs/screenshots/ja-lighting.png)
+
 
 ### Pages
 
-| Page | Contents |
-|---|---|
-| Status | name, USB ID, firmware, device path, battery bar, save button |
-| Lighting | per-zone effect, preset colours + colour picker, brightness, speed, "apply to both" |
-| DPI | five profiles with enable checkboxes, DPI spin buttons, activate buttons, polling rate |
-| Buttons | per-button function dropdown (mouse / media / DPI) with an explicit Apply |
+| Page | Screenshot | Contents |
+|---|---|---|
+| Status | [![](docs/screenshots/ja-status.png)](docs/screenshots/ja-status.png) | name, USB ID, firmware, device path, battery bar, save button |
+| Lighting | [![](docs/screenshots/ja-lighting.png)](docs/screenshots/ja-lighting.png) | per-zone effect, preset colours + colour picker, brightness, speed, "apply to both" |
+| DPI | [![](docs/screenshots/ja-dpi.png)](docs/screenshots/ja-dpi.png) | five profiles with enable checkboxes, DPI spin buttons, activate buttons, polling rate |
+| Buttons | [![](docs/screenshots/ja-buttons.png)](docs/screenshots/ja-buttons.png) | per-button function dropdown (mouse / media / DPI) with an explicit Apply |
+
+The English UI is also available: [lighting tab](docs/screenshots/en-lighting.png).
+The screenshots above were taken on this machine with a real mouse attached.
 
 Every write happens off the GTK main loop on a worker thread, so the window
 never freezes while the mouse acknowledges a packet.

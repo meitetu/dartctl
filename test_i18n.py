@@ -44,6 +44,32 @@ class TestCoverage(unittest.TestCase):
             for key, value in table["plain"].items():
                 self.assertTrue(value.strip(), f"{lang}/{key} is empty")
 
+    def test_every_key_exists_in_every_language(self):
+        # A missing key silently falls back to the key name, which showed up as
+        # literal "button_left" labels in the GUI.
+        for lang in LANGUAGES:
+            self.assertEqual(
+                set(TRANSLATIONS[lang]["plain"]), set(TRANSLATIONS["en"]["plain"]),
+                f"{lang} key set differs from en",
+            )
+
+    def test_no_language_falls_back_to_the_key_name(self):
+        # A key missing from a table resolves to its own name, which showed up
+        # as literal "button_left" labels in the GUI. The English table is
+        # allowed to be identical to its keys ("wireless" is the real label);
+        # the other languages must actually be translated.
+        english = TRANSLATIONS["en"]["plain"]
+        for lang in LANGUAGES:
+            if lang == "en":
+                continue
+            table = TRANSLATIONS[lang]["plain"]
+            untranslated = [
+                key for key, value in table.items()
+                if value == key and value != english.get(key)
+            ]
+            self.assertEqual(untranslated, [],
+                             f"{lang} falls back to key names: {untranslated}")
+
     def test_only_plain_tables(self):
         # The cheerful "pompom" voice was removed before publication.
         for lang, table in TRANSLATIONS.items():

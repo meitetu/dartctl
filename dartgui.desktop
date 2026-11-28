@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Pulsefire Dart
+Name[ja]=Pulsefire Dart 設定
+GenericName=Mouse Settings
+GenericName[ja]=マウス設定
+Comment=Configure the HyperX Pulsefire Dart: lighting, DPI, buttons
+Comment[ja]=HyperX Pulsefire Dart のライティング・DPI・ボタンを設定
+Exec=@DARTGUI@
+Icon=@ICON@
+Terminal=false
+Categories=Settings;HardwareSettings;X-HardwareSettings;
+Keywords=mouse;hyperx;pulsefire;dart;dpi;rgb;led;lighting;gaming;
+Keywords[ja]=マウス;ハイパーエックス;パルスファイア;DPI;RGB;ライティング;
+StartupNotify=true
+StartupWMClass=io.github.dartctl.DartGui

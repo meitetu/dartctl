@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Pulsefire Dart: a mouse outline with a lit scroll wheel -->
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a4f5c"/>
+      <stop offset="1" stop-color="#23262e"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff4d6d"/>
+      <stop offset="1" stop-color="#7b5cff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- body -->
+  <path d="M32 5c11 0 19 8.5 19 21v14c0 11-8.5 19-19 19s-19-8-19-19V26C13 13.5 21 5 32 5z"
+        fill="url(#body)" stroke="#0d0f13" stroke-width="1.5"/>
+
+  <!-- button split -->
+  <path d="M32 6v16" stroke="#0d0f13" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M13.6 22.5h36.8" stroke="#0d0f13" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- scroll wheel, shown glowing because that is what dartctl controls -->
+  <rect x="29.6" y="11" width="4.8" height="9" rx="2.4" fill="url(#glow)"/>
+  <rect x="29.6" y="11" width="4.8" height="9" rx="2.4"
+        fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.8"/>
+
+  <!-- logo glow at the palm -->
+  <ellipse cx="32" cy="41" rx="8" ry="6" fill="url(#glow)" opacity="0.85"/>
+  <ellipse cx="32" cy="41" rx="8" ry="6" fill="none"
+           stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.8"/>
+</svg>

@@ -1,0 +1,50 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Syntax check
+        run: python -m py_compile dartctl.py
+
+      - name: Run tests
+        run: python run_tests.py
+
+      - name: CLI smoke test
+        run: python dartctl.py --help
+
+      - name: Verify the GUI stays lazy
+        run: |
+          python - <<'PY'
+          import importlib.util, sys
+          from importlib.machinery import SourceFileLoader
+          loader = SourceFileLoader("dartctl", "dartctl.py")
+          spec = importlib.util.spec_from_loader("dartctl", loader)
+          module = importlib.util.module_from_spec(spec)
+          sys.modules["dartctl"] = module
+          loader.exec_module(module)
+          assert module._Gtk is None, "GTK was imported at module load"
+          assert module._GUI_DEFINED is False, "GUI was defined eagerly"
+          print("GUI stays lazy without PyGObject")
+          PY
+
+  nix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v27
+      - name: Build the derivation
+        run: nix-build -E 'with import <nixpkgs> {}; callPackage ./package.nix {}' --no-out-link
+      - name: CLI works
+        run: ./result/bin/dartctl --help

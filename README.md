@@ -180,20 +180,42 @@ when the mouse sleeps or the dongle is re-plugged.
 `dartgui` is a native **GTK4** control panel. It is built for Wayland (tested on
 Hyprland) and needs no XWayland.
 
-![Lighting tab](docs/screenshots/ja-lighting.png)
+![Lighting tab, Japanese](docs/screenshots/ja-lighting.png)
+
+*日本語 UI。英語版は下の表から。*
 
 
 ### Pages
 
-| Page | Screenshot | Contents |
-|---|---|---|
-| Status | [![](docs/screenshots/ja-status.png)](docs/screenshots/ja-status.png) | name, USB ID, firmware, device path, battery bar, save button |
-| Lighting | [![](docs/screenshots/ja-lighting.png)](docs/screenshots/ja-lighting.png) | per-zone effect, preset colours + colour picker, brightness, speed, "apply to both" |
-| DPI | [![](docs/screenshots/ja-dpi.png)](docs/screenshots/ja-dpi.png) | five profiles with enable checkboxes, DPI spin buttons, activate buttons, polling rate |
-| Buttons | [![](docs/screenshots/ja-buttons.png)](docs/screenshots/ja-buttons.png) | per-button function dropdown (mouse / media / DPI) with an explicit Apply |
+| Page | Contents |
+|---|---|
+| Status | name, USB ID, firmware, device path, battery bar, save button |
+| Lighting | per-zone effect, preset colours + colour picker, brightness, speed, "apply to both" |
+| DPI | five profiles with enable checkboxes, DPI spin buttons, activate buttons, polling rate |
+| Buttons | per-button function dropdown (mouse / media / DPI) with an explicit Apply |
 
-The English UI is also available: [lighting tab](docs/screenshots/en-lighting.png).
-The screenshots above were taken on this machine with a real mouse attached.
+<details>
+<summary><b>日本語 UI</b></summary>
+
+| | |
+|---|---|
+| [![](docs/screenshots/ja-status.png)](docs/screenshots/ja-status.png) | [![](docs/screenshots/ja-lighting.png)](docs/screenshots/ja-lighting.png) |
+| [![](docs/screenshots/ja-dpi.png)](docs/screenshots/ja-dpi.png) | [![](docs/screenshots/ja-buttons.png)](docs/screenshots/ja-buttons.png) |
+
+</details>
+
+<details>
+<summary><b>English UI</b></summary>
+
+| | |
+|---|---|
+| [![](docs/screenshots/en-status.png)](docs/screenshots/en-status.png) | [![](docs/screenshots/en-lighting.png)](docs/screenshots/en-lighting.png) |
+| [![](docs/screenshots/en-dpi.png)](docs/screenshots/en-dpi.png) | [![](docs/screenshots/en-buttons.png)](docs/screenshots/en-buttons.png) |
+
+</details>
+
+Taken on this machine with the real mouse attached — the values in the
+screenshots (battery, firmware, DPI table) are read from the device.
 
 Every write happens off the GTK main loop on a worker thread, so the window
 never freezes while the mouse acknowledges a packet.
